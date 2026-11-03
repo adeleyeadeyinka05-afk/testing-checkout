@@ -19,4 +19,9 @@ function total(items, discountPercent = 0, taxRate = 0) {
   return round2(discounted * (1 + taxRate));
 }
 
-module.exports = { round2, subtotal, applyDiscount, total };
+const FREE_SHIPPING_THRESHOLD = 75;
+
+function shippingCost(amount) {
+  return amount >= FREE_SHIPPING_THRESHOLD ? 0 : 6.99
+
+module.exports = { round2, subtotal, applyDiscount, total, shippingCost };
