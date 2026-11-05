@@ -25,4 +25,8 @@ function shippingCost(amount) {
   return amount >= FREE_SHIPPING_THRESHOLD ? 0 : 6.99;
 }
 
-module.exports = { round2, subtotal, applyDiscount, total, shippingCost };
+function formatCurrency(amount) {
+  return "$" + amount.toFixed(2);
+}
+
+module.exports = { round2, subtotal, applyDiscount, total, shippingCost, formatCurrency };
