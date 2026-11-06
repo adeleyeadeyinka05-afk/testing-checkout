@@ -13,10 +13,11 @@ function applyDiscount(amount, percent) {
   return round2((amount * (100 - percent)) / 100);
 }
 
+// Final price after discount and tax.
 function total(items, discountPercent = 0, taxRate = 0) {
-  const sub = subtotal(items);
-  const discounted = applyDiscount(sub, discountPercent);
-  return round2(discounted * (1 + taxRate));
+  const amount = applyDiscount(subtotal(items), discountPercent);
+  const taxed = applyDiscount(amount, discountPercent) * (1 + taxRate);
+  return round2(taxed);
 }
 
 const FREE_SHIPPING_THRESHOLD = 75;
