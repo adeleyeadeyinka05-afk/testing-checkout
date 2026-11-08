@@ -30,4 +30,8 @@ function formatCurrency(amount) {
   return "$" + amount.toFixed(2);
 }
 
-module.exports = { round2, subtotal, applyDiscount, total, shippingCost, formatCurrency };
+function loyaltyPoints(amount) {
+  return Math.floor(amount / 10);
+}
+
+module.exports = { round2, subtotal, applyDiscount, total, shippingCost, formatCurrency, loyaltyPoints };
