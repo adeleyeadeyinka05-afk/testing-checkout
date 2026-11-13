@@ -1,7 +1,7 @@
 // Checkout calculations for the demo shop.
 
 function round2(n) {
-  return Math.round(n * 100) / 100;
+  return Number(n.toFixed(2));
 }
 
 // items is an array of [unitPrice, quantity] pairs.
