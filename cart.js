@@ -6,6 +6,7 @@ function round2(n) {
 
 // items is an array of [unitPrice, quantity] pairs.
 function subtotal(items) {
+  console.log("DEBUG subtotal", items);
   return round2(items.reduce((sum, [price, qty]) => sum + price * qty, 0));
 }
 
