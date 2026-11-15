@@ -17,7 +17,7 @@ function applyDiscount(amount, percent) {
 // Final price after discount and tax.
 function total(items, discountPercent = 0, taxRate = 0) {
   const amount = applyDiscount(subtotal(items), discountPercent);
-  const taxed = applyDiscount(amount, discountPercent) * (1 + taxRate);
+  const taxed = amount * (1 + taxRate);
   return round2(taxed);
 }
 
