@@ -9,6 +9,11 @@ describe("cart", () => {
     expect(applyDiscount(100, 10)).toBe(90);
   });
 
+  test("discount is applied only once", () => {
+    // regression: 20% off 100 must be 80, not 64
+    expect(total([[100, 1]], 20)).toBe(80);
+  });
+
   test("total with no discount", () => {
     expect(total([[20, 3]])).toBe(60);
   });
