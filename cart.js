@@ -26,8 +26,12 @@ function shippingCost(amount) {
   return amount >= FREE_SHIPPING_THRESHOLD ? 0 : 6.99;
 }
 
-function formatCurrency(amount) {
-  return "$" + amount.toFixed(2);
+function formatCurrency(amount, currency = "USD") {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
 }
 
-module.exports = { round2, subtotal, applyDiscount, total, shippingCost, formatCurrency };
+function parseAmount(text) {
+  return Number(String(text).replace(/[^0-9.-]/g, ""));
+}
+
+module.exports = { round2, subtotal, applyDiscount, total, shippingCost, formatCurrency, parseAmount };
